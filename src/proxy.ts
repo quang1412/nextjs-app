@@ -21,7 +21,7 @@ export async function proxy(request: NextRequest) {
   } 
 
   // Define auths paths that redirect users.
-  const authPaths = ['/sign-in'];
+  const authPaths = ['/sign-up', '/sign-in'];
   if (authPaths.includes(pathname)) {
     if(!sessionCookie){
       return NextResponse.next();

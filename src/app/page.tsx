@@ -4,12 +4,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useAuth } from '@/contexts/AuthContext';
+// import { useAuth } from '@/contexts/AuthContext';
+import { useAccount } from "@/contexts/UserContext";
 
 import { useConfirm } from '@/contexts/ConfirmationContext';
 
 export default function Home() {
-  const { user } = useAuth();
+  const { user } = useAccount();
     const { confirm } = useConfirm();
 
   

@@ -1,6 +1,7 @@
 "use client"
 
-import { useAuth } from '@/contexts/AuthContext';
+// import { useAuth } from '@/contexts/AuthContext';
+import { useAccount } from "@/contexts/UserContext";
 
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
@@ -13,7 +14,7 @@ import { ThemeSwitcher } from "@/components/theme-switcher";
 import NavAvatar from "@/components/NavAvatar";
 
 const Navbar = () => {
-  const { loading, user } = useAuth();
+  const { loading, user } = useAccount();
   // const { setTheme } = useTheme()
 
   return (

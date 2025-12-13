@@ -1,3 +1,4 @@
+import { type ConfirmationResult } from "firebase/auth";
 // Use 'export type' for clarity and better tree-shaking
 // export type Post = {
 //   id: string;
@@ -21,3 +22,11 @@ export type AlertDialogOpts = {
   onConfirm?: () => void;
   onCancel?: () => void;
 };
+
+export type OtpDialogProps = {
+  isOpen?: any;
+  phoneNumber?: any;
+  confirmationResult?: ConfirmationResult;
+  onSuccess?: any;
+  onCancel?: any;
+}

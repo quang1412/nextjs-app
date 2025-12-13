@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu'
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAccount } from '@/contexts/UserContext';
 import { useConfirm } from '@/contexts/ConfirmationContext';
 
 
@@ -41,7 +41,7 @@ const listItems = [
 
 const NavAvatar = () => {
   const { confirm } = useConfirm();
-  const { logout } = useAuth();
+  const { logout } = useAccount();
   const router = useRouter();
   
   const handleLogout = async () => {
