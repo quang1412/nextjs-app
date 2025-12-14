@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 // import { FormEvent} from "react";
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { type RecaptchaVerifier } from 'firebase/auth';
 import { cn } from "@/lib/utils"
 import { useForm } from "react-hook-form";
@@ -52,11 +52,11 @@ export function SignupForm({
 }: React.ComponentProps<"div">) {
   const { fetchSignInMethods, setupRecaptcha, signInWithPhone ,submitOtp,
      signUp, linkWithCredential, updateProfile, signInApi } = useAccount();
-  const searchParams = useSearchParams();
+  // const searchParams = useSearchParams();
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string|null>(null);
   const recaptchaVerifierRef = useRef<RecaptchaVerifier|null>(null);
-  const phoneQuery = searchParams.get('phone');
+  // const phoneQuery = searchParams.get('phone');
   const router = useRouter();
 
 
@@ -77,7 +77,7 @@ export function SignupForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
       displayName: '',
-      phoneNumber: phoneQuery ?? '',
+      phoneNumber: '',
       facebook: '',
       password: '',
     },

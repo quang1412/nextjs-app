@@ -12,7 +12,7 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Define public paths that don't require auth
-  const publicPaths = ['/', '/_next/', '/favicon.ico', '/404'];
+  const publicPaths = ['/', '/_next/', '/favicon.ico', '/404', '/_not-found'];
 
   // return NextResponse.next();
 
