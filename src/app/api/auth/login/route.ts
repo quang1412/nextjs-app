@@ -12,7 +12,6 @@ export async function POST(request: Request) {
   const idToken = authorization?.split('Bearer ')[1];
   const cookieStore = await cookies();
 
-
   if (!idToken) {
     return new NextResponse('Unauthorized', { status: 401 });
   }

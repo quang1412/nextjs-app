@@ -27,7 +27,7 @@ import {
   FieldError,
 } from "@/components/ui/field"
 
-import { useAccount } from "@/contexts/UserContext";
+import { useAuth } from "@/contexts/AuthContext";
 
 const formSchema = z.object({
   displayName: z.string(),
@@ -51,7 +51,7 @@ export function SignupForm({
   ...props
 }: React.ComponentProps<"div">) {
   const { fetchSignInMethods, setupRecaptcha, signInWithPhone ,submitOtp,
-     signUp, linkWithCredential, updateProfile, signInApi } = useAccount();
+     signUp, linkWithCredential, updateProfile, signInApi } = useAuth();
   // const searchParams = useSearchParams();
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string|null>(null);
@@ -124,7 +124,8 @@ export function SignupForm({
           //   body: JSON.stringify({ idToken }),
           // });
 
-          router.push('/'); 
+          return (typeof window != 'undefined') ? window.location.reload() : router.push('/');
+          
           await updateProfile(user, { displayName, photoURL: facebook});
 
           router.push('/');
@@ -217,7 +218,7 @@ export function SignupForm({
                   disabled={loading}
                 >Create Account</Button>
                 <FieldDescription className="text-center">
-                  Already have an account? <Link href="/sign-in">Sign in</Link>
+                  Already have an account? <Link href="/auth/sign-in">Sign in</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>

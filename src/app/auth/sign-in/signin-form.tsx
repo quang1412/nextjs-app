@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-// import { useAuth } from '@/contexts/AuthContext';
-// import { useAccount } from '@/contexts/UserContext';
 import { type RecaptchaVerifier } from 'firebase/auth';
 
 import { useForm } from "react-hook-form";
@@ -12,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 
 import { Spinner } from "@/components/ui/spinner"
-import { useAccount } from "@/contexts/UserContext";
+import { useAuth } from "@/contexts/AuthContext";
 
 const formSchema = z.object({
   phonenumber: z.string()
@@ -45,7 +43,7 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const { setupRecaptcha, signInWithPhone, fetchSignInMethods, signIn, signInApi } = useAccount();
+  const { setupRecaptcha, fetchSignInMethods, signIn, signInApi } = useAuth();
   
     const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null)
     const [error, setError] = useState('');
@@ -88,7 +86,7 @@ export function LoginForm({
           const idToken = await user.getIdToken();
           await signInApi(idToken);
 
-          return router.push('/');
+          return (typeof window != 'undefined') ? window.location.reload() : router.push('/');
         }
       } catch (error: any){
         alert(error.message);
@@ -162,7 +160,7 @@ export function LoginForm({
                   Login {loading && <Spinner />}
                 </Button>
                 <FieldDescription className="text-center">
-                  Don&apos;t have an account? <Link href="/sign-up">Sign up</Link>
+                  Don&apos;t have an account? <Link href="/auth/sign-up">Sign up</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>

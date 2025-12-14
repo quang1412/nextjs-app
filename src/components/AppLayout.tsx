@@ -1,41 +1,32 @@
-'use client';
+'use server';
 
-// import { useAuth } from "@/contexts/AuthContext";
-// import { AuthProvider } from "@/contexts/AuthContext";
-import { UserProvider } from "@/contexts/UserContext";
+import { getAuthUser } from '@/lib/auth-server';
 
 import { ConfirmationProvider } from '@/contexts/ConfirmationContext';
 // import { OTPProvider } from "@/contexts/OtpVerifyContext";
-import { ThemeProvider } from "@/contexts/ThemeProvider"
-import { usePathname } from 'next/navigation';
 import Navbar from "./navbar"
+import { UserProvider } from '@/contexts/UserContext';
 // import { Spinner } from "@/components/ui/spinner"
-
+// import { useState } from 'react';
+// import { usePathname } from 'next/navigation';
 
 interface AppLayoutProps {
   children: React.ReactNode;
 }
 
-export default function AppLayout({ children }: AppLayoutProps) {
-  const pathname = usePathname();
-  // const { loading} = useAuth()
-  
+export default async function AppLayout({ children }: AppLayoutProps) {
+  const user = await getAuthUser();
 
-  // Ẩn navbar trên trang login
-  const hideNavBar = pathname === '/sign-in' ||  pathname === '/sign-up';
+  return (<>
+    <UserProvider initialUser={user}>
 
-  return (
-    <UserProvider>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-        <ConfirmationProvider>
-            {!hideNavBar && <Navbar />}
-            <main className={(hideNavBar ? '' : ' pt-25 ') + "container bg-gray-100 dark:bg-gray-900 min-h-screen min-w-screen"}>
-              {children}
-            </main>
-        </ConfirmationProvider>
-      </ThemeProvider>
+    <ConfirmationProvider>
+      <Navbar/>
+        <main className="container bg-gray-100 dark:bg-gray-900 min-h-screen min-w-screen">
+          {children}
+        </main>
+    </ConfirmationProvider>
+
     </UserProvider>
-  );
+  </>);
 }
-
-// container mx-auto px-4 py-6 md:px-6 max-w-(--breakpoint-xl)

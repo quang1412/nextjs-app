@@ -1,3 +1,5 @@
+'use client';
+
 import { UserIcon, SettingsIcon, BellIcon, LogOutIcon, CreditCardIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -12,9 +14,10 @@ import {
   DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu'
 import { useRouter } from 'next/navigation';
-import { useAccount } from '@/contexts/UserContext';
+// import { useAccount } from '@/contexts/UserContext';
 import { useConfirm } from '@/contexts/ConfirmationContext';
 
+// import { useUser } from '@/contexts/UserContext';
 
 const listItems = [
   {
@@ -39,9 +42,11 @@ const listItems = [
   }, 
 ]
 
-const NavAvatar = () => {
+const NavAvatar = ({user}:{user:any}) => {
+  // const { user: user} = useUser();
+
   const { confirm } = useConfirm();
-  const { logout } = useAccount();
+  // const { logout } = useAccount();
   const router = useRouter();
   
   const handleLogout = async () => {
@@ -49,9 +54,11 @@ const NavAvatar = () => {
     if(!isConfirm) return;
 
     try{
-      await logout();
-      await fetch("/api/auth/logout", { method: "POST" });
-      router.push('/');
+      // await logout();
+      await fetch("/api/auth/session-logout", { method: "POST" });
+      
+      if(!!window) { window.location.href = "/" }
+      else {router.push('/');}
     } catch(err: any) {
       alert(err.message)
     } 
@@ -65,6 +72,8 @@ const NavAvatar = () => {
       router.push('/settings')
     }
   };
+
+  if(!user) return <></>;
 
   return (
     <DropdownMenu>

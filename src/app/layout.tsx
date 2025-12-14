@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/contexts/ThemeProvider"
 import AppLayout from "@/components/AppLayout";
+// import { UserProvider } from "@/contexts/UserContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -10,17 +12,16 @@ export const metadata: Metadata = {
   description: "Next.js + Firebase + Shadcn",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode; }) {
+
   return (
     <html lang="vi" suppressHydrationWarning={!0}>
       <body className={inter.className}>
-        <AppLayout>
-          {children}
-        </AppLayout>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <AppLayout>
+            {children}
+          </AppLayout>
+        </ThemeProvider>
       </body>
     </html>
   );

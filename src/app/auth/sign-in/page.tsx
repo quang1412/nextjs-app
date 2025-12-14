@@ -1,8 +1,12 @@
+'use server';
+
 import { GalleryVerticalEnd } from "lucide-react"
 import Link from "next/link"
-import { SignupForm } from "./signup-form"
+import { LoginForm } from "./signin-form"
 
-export default function SignupPage() {
+export default async function LoginPage() {
+
+
   return (
     <div className="bg-muted flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
       <div className="flex w-full max-w-sm flex-col gap-6">
@@ -12,7 +16,7 @@ export default function SignupPage() {
           </div>
           Acme Inc.
         </Link>
-        <SignupForm />
+        <LoginForm />
       </div>
     </div>
   )

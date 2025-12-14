@@ -1,5 +1,6 @@
 // lib/firebaseAdmin.ts
 import "server-only"; // Ensures this code only runs on the server
+
 import * as admin from "firebase-admin";
 
 const params = {

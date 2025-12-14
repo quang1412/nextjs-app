@@ -1,28 +1,30 @@
-'use client';
+// 'use client';
 
 // import { useAuth } from '@/contexts/AuthContext';
-import { useAccount } from '@/contexts/UserContext';
+// import { useAccount } from '@/contexts/UserContext';
+// import { useRouter } from 'next/navigation';
+
+import { getAuthUser } from "@/lib/auth-server";
+// import { redirect } from "next/navigation"
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { useRouter } from 'next/navigation';
 import { Mail, Phone, Calendar } from 'lucide-react';
 
-export default function ProfilePage() {
-  const { user, logout } = useAccount();
-  const router = useRouter();
+export default async function ProfilePage() {
+  // const router = useRouter();
+  const user = await getAuthUser();
 
-  const handleLogout = async () => {
-    await logout();
-    router.push('/');
+  const handleLogout = async function(){
+    try{
+      await fetch('/api/auth/session-logout');
+      // redirect('/');
+    } catch (error:any){
+      alert("can't logout: " + error.message);
+    }
   };
 
-  if (!user) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <p>Đang tải...</p>
-      </div>
-    );
-  }
+  if (!user) { return <></> }
 
   return (
     <div className="max-w-(--breakpoint-xl) mx-auto px-4 py-6 md:px-6">
@@ -69,8 +71,8 @@ export default function ProfilePage() {
                 <div>
                   <p className="text-sm text-gray-500">Ngày tạo tài khoản</p>
                   <p className="font-medium">
-                    {user.metadata.creationTime
-                      ? new Date(user.metadata.creationTime).toLocaleDateString('vi-VN')
+                    {user?.metadata?.creationTime
+                      ? new Date(user?.metadata?.creationTime).toLocaleDateString('vi-VN')
                       : 'N/A'}
                   </p>
                 </div>
@@ -88,7 +90,6 @@ export default function ProfilePage() {
               <Button 
                 variant="destructive" 
                 className="w-full"
-                onClick={handleLogout}
               >
                 Đăng xuất
               </Button>
